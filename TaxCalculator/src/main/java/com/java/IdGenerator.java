@@ -6,6 +6,6 @@ public class IdGenerator {
 	
 	public static int counter = 0;
 	
-	public static Supplier<Integer>  SupplyId = ()-> ++counter;
+	public static final Supplier<Integer>  SupplyId = ()-> ++counter;
 
 }

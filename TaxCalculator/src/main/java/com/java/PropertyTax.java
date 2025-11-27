@@ -12,13 +12,12 @@ public class PropertyTax {
 	public int getId() {
 		return id;
 	}
-	public void setId(int id) {
-		this.id = id;
-	}
+	
 	public int getBuildUpArea() {
 		return buildUpArea;
 	}
 	public void setBuildUpArea(int buildUpArea) {
+		this.id = IdGenerator.SupplyId.get();
 		this.buildUpArea = buildUpArea;
 	}
 	public double getBasePrice() {
