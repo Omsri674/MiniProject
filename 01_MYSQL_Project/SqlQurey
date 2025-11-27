@@ -1,0 +1,195 @@
+create database projects;
+
+use projects;
+
+CREATE TABLE Customer (
+    customerId INT PRIMARY KEY,
+    name VARCHAR(25) NOT NULL,
+    address VARCHAR(30) NOT NULL,
+    phoneNumber VARCHAR(15) NOT NULL,
+    email VARCHAR(30) UNIQUE
+);
+
+INSERT INTO Customer (customerId, name, address, phoneNumber, email)
+VALUES
+(1, 'Amit Sharma', '12 MG Road, Bangalore', '9876543210', 'amit.sharma@example.com'),
+(2, 'Priya Verma', '45 Brigade Rd, Bangalore', '9123456789', 'priya.verma@example.com'),
+(3, 'Rahul Mehta', '78 Indiranagar, Bangalore', '9988776655', 'rahul.mehta@example.com'),
+(4, 'Sneha Rao', '23 Koramangala, Bangalore', '9871234567', 'sneha.rao@example.com'),
+(5, 'Vikram Singh', '56 Whitefield, Bangalore', '9765432109', 'vikram.singh@example.com'),
+(6, 'Neha Kapoor', '89 Jayanagar, Bangalore', '9845123456', 'neha.kapoor@example.com'),
+(7, 'Arjun Nair', '34 HSR Layout, Bangalore', '9911223344', 'arjun.nair@example.com'),
+(8, 'Meera Iyer', '67 BTM Layout, Bangalore', '9900112233', 'meera.iyer@example.com'),
+(9, 'Karan Malhotra', '90 Electronicity, Bangalore', '9887766554', 'karan.malhotra@example.com'),
+(10, 'Riya Das', '11 Bellandur, Bangalore', '9876001234', 'riya.das@example.com'),
+(11, 'Sanjay Kulkarni', '22 Yelahanka, Bangalore', '9812345678', 'sanjay.kulkarni@example.com'),
+(12, 'Ananya Gupta', '33 Hebbal, Bangalore', '9823456789', 'ananya.gupta@example.com'),
+(13, 'Manish Joshi', '44 Sarjapur Rd, Bangalore', '9834567890', 'manish.joshi@example.com'),
+(14, 'Pooja Reddy', '55 Banashankari, Bangalore', '9845678901', 'pooja.reddy@example.com'),
+(15, 'Rohan Patil', '66 Malleshwaram, Bangalore', '9856789012', 'rohan.patil@example.com'),
+(16, 'Divya Menon', '77 RT Nagar, Bangalore', '9867890123', 'divya.menon@example.com'),
+(17, 'Aditya Kumar', '88 Vijayanagar, Bangalore', '9878901234', 'aditya.kumar@example.com'),
+(18, 'Shreya Sen', '99 Domlur, Bangalore', '9889012345', 'shreya.sen@example.com'),
+(19, 'Harish Bhat', '100 Ulsoor, Bangalore', '9890123456', 'harish.bhat@example.com'),
+(20, 'Lakshmi Pillai', '101 Richmond Town, Bangalore', '9901234567', 'lakshmi.pillai@example.com');
+
+CREATE TABLE Meter (
+    meterId INT PRIMARY KEY,
+    customerId INT,
+    installationDate DATE NOT NULL,
+    lastReadingDate DATE NOT NULL,
+    FOREIGN KEY (customerId)
+        REFERENCES Customer (customerId)
+        ON DELETE CASCADE
+);
+
+
+INSERT INTO Meter (meterId, customerId, installationDate, lastReadingDate)
+VALUES
+(101, 1, '2023-01-10', '2023-11-01'),
+(102, 2, '2023-02-15', '2023-11-02'),
+(103, 3, '2023-03-20', '2023-11-03'),
+(104, 4, '2023-04-05', '2023-11-04'),
+(105, 5, '2023-05-12', '2023-11-05'),
+(106, 6, '2023-06-18', '2023-11-06'),
+(107, 7, '2023-07-22', '2023-11-07'),
+(108, 8, '2023-08-01', '2023-11-08'),
+(109, 9, '2023-08-15', '2023-11-09'),
+(110, 10, '2023-09-05', '2023-11-10'),
+(111, 11, '2023-09-18', '2023-11-11'),
+(112, 12, '2023-10-01', '2023-11-12'),
+(113, 13, '2023-10-10', '2023-11-13'),
+(114, 14, '2023-10-15', '2023-11-14'),
+(115, 15, '2023-10-20', '2023-11-15'),
+(116, 16, '2023-10-25', '2023-11-16'),
+(117, 17, '2023-10-28', '2023-11-17'),
+(118, 18, '2023-10-30', '2023-11-18'),
+(119, 19, '2023-11-01', '2023-11-19'),
+(120, 20, '2023-11-02', '2023-11-20');
+
+
+
+create table ElectricUsage (
+
+usageId int primary key,
+meterId int,
+readingDate Date not null,
+usageUnits numeric check (usageUnits >= 0),
+ foreign key (meterId) references Meter(meterId) on delete cascade
+);
+
+truncate table ElectricUsage;
+INSERT INTO ElectricUsage (usageId, meterId, readingDate, usageUnits)
+VALUES
+(201, 101, '2023-11-01', 120.5),
+(202, 102, '2023-11-02', 298.3),
+(203, 103, '2023-11-03', 150.0),
+(204, 104, '2023-11-04', 75.8),
+(205, 105, '2023-11-05', 200.2),
+(206, 106, '2023-11-06', 180.6),
+(207, 107, '2023-11-07', 95.4),
+(208, 108, '2023-11-08', 130.7),
+(209, 109, '2023-11-09', 260.9),
+(210, 110, '2023-11-10', 110.0),
+(211, 111, '2023-11-11', 140.3),
+(212, 112, '2023-11-12', 175.5),
+(213, 113, '2023-11-13', 90.2),
+(214, 114, '2023-11-14', 125.8),
+(215, 115, '2023-11-15', 55.0),
+(216, 116, '2023-11-16', 180.9),
+(217, 117, '2023-11-17', 100.4),
+(218, 118, '2023-11-18', 135.6),
+(219, 119, '2023-11-19', 245.2),
+(220, 120, '2023-11-20', 170.8);
+
+
+create table Bill(
+
+billId int primary key,
+meterId int,
+billDate Date not null,
+amountDue numeric check (amountDue >=0),
+dueDate Date not null,
+Paid boolean default 0,
+foreign key (meterId) references Meter(meterId) on delete cascade
+);
+
+
+INSERT INTO Bill (billId, meterId, billDate, amountDue, dueDate, Paid)
+VALUES
+(301, 101, '2023-11-05', 450.75, '2023-12-05', 0),
+(302, 102, '2023-11-06', 380.50, '2023-12-06', 1),
+(303, 103, '2023-11-07', 520.00, '2023-12-07', 0),
+(304, 104, '2023-11-08', 275.25, '2023-12-08', 1),
+(305, 105, '2023-11-09', 600.00, '2023-12-09', 0),
+(306, 106, '2023-11-10', 550.40, '2023-12-10', 1),
+(307, 107, '2023-11-11', 310.75, '2023-12-11', 0),
+(308, 108, '2023-11-12', 420.90, '2023-12-12', 1),
+(309, 109, '2023-11-13', 510.30, '2023-12-13', 0),
+(310, 110, '2023-11-14', 390.00, '2023-12-14', 1),
+(311, 111, '2023-11-15', 470.60, '2023-12-15', 0),
+(312, 112, '2023-11-16', 580.20, '2023-12-16', 1),
+(313, 113, '2023-11-17', 320.10, '2023-12-17', 0),
+(314, 114, '2023-11-18', 430.80, '2023-12-18', 1),
+(315, 115, '2023-11-19', 510.00, '2023-12-19', 0),
+(316, 116, '2023-11-20', 590.90, '2023-12-20', 1),
+(317, 117, '2023-11-21', 350.40, '2023-12-21', 0),
+(318, 118, '2023-11-22', 460.70, '2023-12-22', 1),
+(319, 119, '2023-11-23', 495.20, '2023-12-23', 0),
+(320, 120, '2023-11-24', 575.80, '2023-12-24', 1);
+
+
+create table Payment(
+
+paymentId int primary key,
+billId int ,
+paymentDate Date not null,
+amountPaid numeric check (amountPaid >=0),
+foreign key (billId) references Bill(billId) on delete cascade
+
+);
+
+
+
+
+INSERT INTO Payment (paymentId, billId, paymentDate, amountPaid)
+VALUES
+(401, 301, '2023-11-10', 450.75),
+(402, 302, '2023-11-12', 380.50),
+(403, 304, '2023-11-14', 275.25),
+(404, 306, '2023-11-16', 550.40),
+(405, 308, '2023-11-18', 420.90),
+(406, 310, '2023-11-20', 390.00),
+(407, 312, '2023-11-22', 580.20),
+(408, 314, '2023-11-24', 430.80),
+(409, 316, '2023-11-26', 590.90),
+(410, 318, '2023-11-28', 460.70),
+(411, 320, '2023-11-30', 575.80),
+(412, 302, '2023-12-02', 100.00),  
+(413, 308, '2023-12-03', 150.00); 
+
+-- Write a query to fetch the records of all the above tables.
+
+select * from Customer  left join (select * from meter left join (select * from Payment  join bill using(billId)) BillAndPayment using(meterid)) Meter  using(customerid) ;
+ 
+ --  Write a query to get total electricity usage per Meter, only for meters with usage greater than 200 units
+ 
+ select meterId, usageUnits from electricusage where usageunits > 200;
+ 
+-- Write a query to list all customers and their total unpaid bill amounts, ordered by amount due in descending
+
+select customerId, meterid, amountdue, paid from customer join (select * from meter join bill using(meterid) where paid = 0 order by amountDue desc) Meter using(customerId);
+
+ -- Write a query to get all bills along with payment status, sorted by BillDate in ascending
+ 
+ select billId, meterId, billDate, amountDue, dueDate,
+ if(paid =0,'Pending','Successfull') as PaymentStatus
+ from Bill order by billDate  ;
+ 
+ -- Write a query to find all customers who have at least one meter installed after '2023-12-31'
+ 
+ select * from customer join meter using(customerid) where InstallationDate > '2023-12-31';
+ 
+ -- Write a query to show meters with their last reading date and the total usage units in descending order of usage.
+ 
+ select meterId, sum(usageUnits) TotalUsage from meter join electricUsage using(meterid) group by meterid order by TotalUsage ;
