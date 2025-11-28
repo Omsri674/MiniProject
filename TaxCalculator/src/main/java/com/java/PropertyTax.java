@@ -41,8 +41,16 @@ public class PropertyTax {
 	public double getPropertyTax() {
 		return propertyTax;
 	}
-	public void setPropertyTax(double propertyTax) {
-		this.propertyTax = propertyTax;
+	public void setPropertyTax() {
+		if(inCity == YesNo.Y) {
+			this.propertyTax = 
+					(this.buildUpArea * this.age * this.basePrice)+ (0.5 * this.buildUpArea);
+			
+		}else {
+			this.propertyTax = 
+					this.buildUpArea * this.age * this.basePrice;
+		}
+		
 	}
 	
 	
