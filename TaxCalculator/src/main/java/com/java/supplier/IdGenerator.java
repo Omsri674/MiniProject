@@ -1,4 +1,4 @@
-package com.java;
+package com.java.supplier;
 
 import java.util.function.Supplier;
 

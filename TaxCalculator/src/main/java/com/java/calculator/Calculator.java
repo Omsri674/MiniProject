@@ -1,8 +1,6 @@
-package com.java;
+package com.java.calculator;
 
-public class CalculatorProperty {
-	PropertyTax propertyTax;
-	
-	
+public interface Calculator {
 
+	void calculate();
 }

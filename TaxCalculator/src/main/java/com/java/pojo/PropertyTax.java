@@ -1,6 +1,11 @@
-package com.java;
+package com.java.pojo;
 
-public class PropertyTax {
+import com.java.calculator.Calculator;
+import com.java.enumeration.YesNo;
+
+import com.java.supplier.IdGenerator;
+
+public class PropertyTax implements Calculator {
 	private int id ; 
 	private int buildUpArea;
 	private double basePrice;
@@ -50,6 +55,13 @@ public class PropertyTax {
 			this.propertyTax = 
 					this.buildUpArea * this.age * this.basePrice;
 		}
+		
+	}
+
+	@Override
+	public void calculate() {
+		
+		
 		
 	}
 	

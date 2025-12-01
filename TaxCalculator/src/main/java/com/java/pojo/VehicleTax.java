@@ -1,7 +1,9 @@
-package com.java;
+package com.java.pojo;
 
+import com.java.calculator.Calculator;
+import com.java.enumeration.*;
 
-public class VehicleTax {
+public class VehicleTax implements Calculator{
 	
 	private int registrationNo;
 	private String brand;
@@ -51,6 +53,11 @@ public class VehicleTax {
 	}
 	public void setVehicleTax(double vehicleTax) {
 		this.vehicleTax = vehicleTax;
+	}
+	@Override
+	public void calculate() {
+		
+		
 	}
 	
 	
