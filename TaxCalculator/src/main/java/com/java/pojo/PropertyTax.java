@@ -47,6 +47,14 @@ public class PropertyTax implements Calculator {
 		return propertyTax;
 	}
 	private void setPropertyTax() {
+		this.calculate();
+		
+	}
+	
+	@Override
+	public void calculate() {
+		
+				
 		if(inCity == YesNo.Y) {
 			this.propertyTax = 
 					(this.buildUpArea * this.age * this.basePrice)+ (0.5 * this.buildUpArea);
@@ -55,14 +63,7 @@ public class PropertyTax implements Calculator {
 			this.propertyTax = 
 					this.buildUpArea * this.age * this.basePrice;
 		}
-		
-	}
-
-	@Override
-	public void calculate() {
-		
-		this.setPropertyTax();
-		
+				
 	}
 	
 	

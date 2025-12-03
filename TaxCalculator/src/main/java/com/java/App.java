@@ -2,7 +2,6 @@ package com.java;
 
 import java.util.Scanner;
 
-import com.java.enumeration.YesNo;
 import com.java.pojo.PropertyTax;
 import com.java.pojo.TotalTax;
 import com.java.pojo.VehicleTax;
@@ -71,47 +70,6 @@ public class App
 					System.out.println("Wrong choice");
 				}
 			}
-		}
-       
-       
-       
-       
-       
-       
-       
-       
-       
-       
-       
-       
-       
-       
-       
-       
-       
-       
-//       System.out.println("Enter value for property tax calculation");
-//       PropertyTax pro= new PropertyTax();
-//       System.out.println("basevalue");
-//       double base = scanner.nextDouble();
-//       pro.setBasePrice(base);
-//       System.out.println("builtup");
-//       int builtup = scanner.nextInt();
-//       pro.setBuildUpArea(builtup);
-//       System.out.println("age");
-//       int age = scanner.nextInt();
-//       pro.setAge(age);
-//       System.out.println("city");
-//       YesNo incity =YesNo.valueOf(scanner.next().toUpperCase());
-//       pro.setInCity(incity);
-//       pro.calculate();
-       
-//       System.out.println("id: "+pro.getId());
-//       System.out.println("Age: "+pro.getAge());
-//       System.out.println("BasePrice: "+pro.getBasePrice());
-//       System.out.println("builtup: "+pro.getBuildUpArea());
-//       System.out.println("city: "+pro.getInCity());
-//       System.out.println("tax: "+pro.getPropertyTax());
-       
+		}      
     }
 }
