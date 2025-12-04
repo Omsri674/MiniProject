@@ -1,6 +1,6 @@
 package com.java.calculator;
 
-public interface Calculator {
+public interface Calculator<T> {
 
-	public <T> T calculate(T t);
+	public double calculate(T t);
 }

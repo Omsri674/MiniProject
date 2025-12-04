@@ -4,11 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import com.java.calculator.Calculator;
+import com.java.calculator.PropertyCalculator;
 import com.java.enumeration.YesNo;
 import com.java.pojo.PropertyTax;
 
 public class PropertMenu {
 	static List<PropertyTax> propertyList = new ArrayList();
+	Calculator<PropertyTax> proCal = new PropertyCalculator();
 
 	 public void menu() {
 		Scanner sc = new Scanner(System.in);
@@ -34,7 +37,6 @@ public class PropertMenu {
 			       System.out.println("Is the property in the city:");
 			       YesNo incity =YesNo.valueOf(sc.next().toUpperCase());
 			       pro.setInCity(incity);
-			       pro.calculate();
 			       propertyList.add(pro);
 			       
 			       System.out.println("Property added successfully");
@@ -46,6 +48,7 @@ public class PropertMenu {
 				int id = sc.nextInt();
 				PropertyTax propertyTax  = 
 						propertyList.stream().filter(pro -> pro.getId() == id).findFirst().orElse(null);
+				propertyTax.setPropertyTax(proCal.calculate(propertyTax)); 
 					System.out.println("Property Tax for "+ id +" is "+propertyTax.getPropertyTax());
 					break;
 			}

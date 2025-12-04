@@ -3,11 +3,12 @@ package com.java.calculator;
 import com.java.enumeration.YesNo;
 import com.java.pojo.PropertyTax;
 
-public class PropertyCalculator implements Calculator {
+public class PropertyCalculator implements Calculator<PropertyTax> {
 	//PropertyTax propertyTax = new PropertyTax();
 
 	@Override
-	public void calculate(PropertyTax propertyTax) {
+	public double calculate(PropertyTax propertyTax) {
+		
 		double tax;
 		if(propertyTax.getInCity() == YesNo.Y) {
 			
@@ -16,15 +17,14 @@ public class PropertyCalculator implements Calculator {
 			propertyTax.setPropertyTax(tax);
 			
 		}else {
-			tax = propertyTax.getBuildUpArea() * propertyTax.getAge() * propertyTax.getBasePrice()
+			tax = propertyTax.getBuildUpArea() * propertyTax.getAge() * propertyTax.getBasePrice();
 		}
-		
+		return tax;
 	}
 
-	@Override
-	public <T> T calculate(T t) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	
+	
+
+	
 
 }

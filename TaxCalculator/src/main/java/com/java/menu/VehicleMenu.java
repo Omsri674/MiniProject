@@ -59,9 +59,9 @@ public class VehicleMenu {
 			{
 				System.out.println("Enter the ID of the property to calculate Tax: ");
 				int id = sc.nextInt();
-				VehicleTax vehicleTax  = 
-						vehicleList.stream().filter(pro -> pro.getId() == id).findFirst().orElse(null);
-					System.out.println("Property Tax for "+ id +" is "+vehicleTax.);
+//				VehicleTax vehicleTax  = 
+//						vehicleList.stream().filter(pro -> pro.getId() == id).findFirst().orElse(null);
+//					System.out.println("Property Tax for "+ id +" is "+vehicleTax.);
 					break;
 			}
 			case 3:
@@ -74,15 +74,15 @@ public class VehicleMenu {
 				+ String.format("%20s", "Is City ") + String.format("%20s", "Property Tax "));
 				System.out.println("=".repeat(150));
 
-				propertyList.stream().forEach( pro ->System.out.println(
-						String.format("%20s%20s%20s%20s%20s%20s",
-					    		pro.getId(),
-					    		pro.getBasePrice(),
-					    		pro.getBuildUpArea(),
-					    		pro.getAge(),
-					    		pro.getInCity(),
-					    		pro.getPropertyTax())
-						));
+//				propertyList.stream().forEach( pro ->System.out.println(
+//						String.format("%20s%20s%20s%20s%20s%20s",
+//					    		pro.getId(),
+//					    		pro.getBasePrice(),
+//					    		pro.getBuildUpArea(),
+//					    		pro.getAge(),
+//					    		pro.getInCity(),
+//					    		pro.getPropertyTax())
+//						));
 				System.out.println("=".repeat(150));
 
 

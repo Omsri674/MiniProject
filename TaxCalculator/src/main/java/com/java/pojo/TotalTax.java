@@ -2,12 +2,8 @@ package com.java.pojo;
 
 import com.java.calculator.Calculator;
 
-public class TotalTax implements Calculator {
+public class TotalTax  {
 
-	@Override
-	public void calculate() {
-		
-		
-	}
+	
 
 }

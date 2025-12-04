@@ -3,7 +3,7 @@ package com.java.pojo;
 import com.java.calculator.Calculator;
 import com.java.enumeration.*;
 
-public class VehicleTax implements Calculator {
+public class VehicleTax  {
 	
 	private int registrationNo;
 	private String brand;
@@ -55,7 +55,7 @@ public class VehicleTax implements Calculator {
 		this.calculate();
 	}
 	
-	@Override
+	
 	public void calculate() {
 		switch(this.vehicleType) {
 		case PETROL:

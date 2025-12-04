@@ -62,7 +62,7 @@ public class App
 					vehicleTax.calculate();
 					break;
 				case 3:
-					totalTax.calculate();
+					//totalTax.calculate();
 					break;
 				case 4:
 					System.out.println("Thank you for using");
