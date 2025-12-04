@@ -2,5 +2,5 @@ package com.java.calculator;
 
 public interface Calculator {
 
-	void calculate();
+	public <T> T calculate(T t);
 }

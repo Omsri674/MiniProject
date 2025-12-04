@@ -2,6 +2,7 @@ package com.java;
 
 import java.util.Scanner;
 
+import com.java.menu.PropertMenu;
 import com.java.pojo.PropertyTax;
 import com.java.pojo.TotalTax;
 import com.java.pojo.VehicleTax;
@@ -16,7 +17,7 @@ public class App
     {
     	Scanner sc = new Scanner(System.in);
     	
-    	
+    	PropertMenu propertMenu = new PropertMenu();
     	PropertyTax propertyTax = new PropertyTax();
     	VehicleTax vehicleTax = new VehicleTax();
     	TotalTax totalTax = new TotalTax();
@@ -55,7 +56,7 @@ public class App
 				int ch = sc.nextInt();
 				switch (ch) {
 				case 1:
-					propertyTax.calculate();
+					propertMenu.menu();
 					break;
 				case 2:
 					vehicleTax.calculate();

@@ -5,7 +5,7 @@ import com.java.enumeration.YesNo;
 
 import com.java.supplier.IdGenerator;
 
-public class PropertyTax implements Calculator {
+public class PropertyTax  {
 	private int id ; 
 	private int buildUpArea;
 	private double basePrice;
@@ -46,25 +46,12 @@ public class PropertyTax implements Calculator {
 	public double getPropertyTax() {
 		return propertyTax;
 	}
-	private void setPropertyTax() {
-		this.calculate();
+	public void setPropertyTax(double tax) {
+		this.propertyTax = tax;
 		
 	}
 	
-	@Override
-	public void calculate() {
-		
-				
-		if(inCity == YesNo.Y) {
-			this.propertyTax = 
-					(this.buildUpArea * this.age * this.basePrice)+ (0.5 * this.buildUpArea);
-			
-		}else {
-			this.propertyTax = 
-					this.buildUpArea * this.age * this.basePrice;
-		}
-				
-	}
+	
 	
 	
 	

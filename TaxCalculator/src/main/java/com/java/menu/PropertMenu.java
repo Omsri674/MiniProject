@@ -10,7 +10,7 @@ import com.java.pojo.PropertyTax;
 public class PropertMenu {
 	static List<PropertyTax> propertyList = new ArrayList();
 
-	void menu() {
+	 public void menu() {
 		Scanner sc = new Scanner(System.in);
 		
 		while(true) {
@@ -38,6 +38,7 @@ public class PropertMenu {
 			       propertyList.add(pro);
 			       
 			       System.out.println("Property added successfully");
+			       break;
 			}
 			case 2:
 			{
@@ -46,17 +47,18 @@ public class PropertMenu {
 				PropertyTax propertyTax  = 
 						propertyList.stream().filter(pro -> pro.getId() == id).findFirst().orElse(null);
 					System.out.println("Property Tax for "+ id +" is "+propertyTax.getPropertyTax());
-				
+					break;
 			}
 			case 3:
 			{
 				
 				
-				System.out.println("=".repeat(20));
-				System.out.println(String.format("%10s", "Property Id") + String.format("%10s", "Base Value")
-				+ String.format("%10s", "Build Up Area") + String.format("%10s", "Age")
-				+ String.format("%10s", "Is City?") + String.format("%10s", "Property Tax"));
-				
+				System.out.println("=".repeat(150));
+				System.out.println(String.format("%20s", "Property Id ") + String.format("%20s", "Base Value ")
+				+ String.format("%20s", "Build Up Area ") + String.format("%20s", "Age ")
+				+ String.format("%20s", "Is City ") + String.format("%20s", "Property Tax "));
+				System.out.println("=".repeat(150));
+
 				propertyList.stream().forEach( pro ->System.out.println(
 						String.format("%20s%20s%20s%20s%20s%20s",
 					    		pro.getId(),
@@ -66,8 +68,10 @@ public class PropertMenu {
 					    		pro.getInCity(),
 					    		pro.getPropertyTax())
 						));
+				System.out.println("=".repeat(150));
 
-					
+
+				break;
 			}
 		}
 		
