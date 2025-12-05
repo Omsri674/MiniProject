@@ -3,6 +3,8 @@ package com.java.menu;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
+import com.java.calculator.VehicleCalculator;
 import com.java.enumeration.*;
 import com.java.enumeration.YesNo;
 import com.java.pojo.PropertyTax;
@@ -11,6 +13,8 @@ import com.java.pojo.VehicleTax;
 public class VehicleMenu {
 
 	static List<VehicleTax> vehicleList = new ArrayList();
+	
+	VehicleCalculator vehicleCalculator = new VehicleCalculator();
 
 	 public void menu() {
 		Scanner sc = new Scanner(System.in);
@@ -48,8 +52,7 @@ public class VehicleMenu {
 			       double cost = sc.nextDouble(); 
 			       veh.setPurchaseCost(cost);
 			       
-			       
-			       veh.calculate();
+			       vehicleCalculator.calculate(veh);
 			       vehicleList.add(veh);
 			       
 			       System.out.println("Vehicle added successfully");
@@ -69,20 +72,27 @@ public class VehicleMenu {
 				
 				
 				System.out.println("=".repeat(150));
-				System.out.println(String.format("%20s", "Property Id ") + String.format("%20s", "Base Value ")
-				+ String.format("%20s", "Build Up Area ") + String.format("%20s", "Age ")
-				+ String.format("%20s", "Is City ") + String.format("%20s", "Property Tax "));
+				System.out.println(
+				        String.format("%20s", "Registration No")
+				      + String.format("%20s", "Brand")
+				      + String.format("%20s", "Max Velocity")
+				      + String.format("%20s", "Seats Count")
+				      + String.format("%20s", "Vehicle Type")
+				      + String.format("%20s", "Purchase Cost")
+				      + String.format("%20s", "Vehicle Tax")
+				);
+
 				System.out.println("=".repeat(150));
 
-//				propertyList.stream().forEach( pro ->System.out.println(
-//						String.format("%20s%20s%20s%20s%20s%20s",
-//					    		pro.getId(),
-//					    		pro.getBasePrice(),
-//					    		pro.getBuildUpArea(),
-//					    		pro.getAge(),
-//					    		pro.getInCity(),
-//					    		pro.getPropertyTax())
-//						));
+				vehicleList.stream().forEach( veh ->System.out.println(
+						String.format("%20s", veh.getRegistrationNo())
+			      + String.format("%20s", veh.getBrand())
+			      + String.format("%20s", veh.getMaxVelocity())
+			      + String.format("%20s", veh.getSeatsCount())
+			      + String.format("%20s", veh.getVehicleType())
+			      + String.format("%20s", veh.getPurchaseCost())
+			      + String.format("%20s", veh.getVehicleTax())
+						));
 				System.out.println("=".repeat(150));
 
 

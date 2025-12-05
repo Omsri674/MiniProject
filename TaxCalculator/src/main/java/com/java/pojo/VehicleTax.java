@@ -12,6 +12,7 @@ public class VehicleTax  {
 	private Type vehicleType;
 	private double purchaseCost;
 	private double vehicleTax;
+	
 	public int getRegistrationNo() {
 		return registrationNo;
 	}
@@ -51,27 +52,11 @@ public class VehicleTax  {
 	public double getVehicleTax() {
 		return vehicleTax;
 	}
-	public void setVehicleTax() {
-		this.calculate();
+	public void setVehicleTax(double tax) {
+		this.vehicleTax = tax;
 	}
 	
 	
-	public void calculate() {
-		switch(this.vehicleType) {
-		case PETROL:
-			this.vehicleTax = this.maxVelocity + this.seatsCount +(0.10 * this.purchaseCost);
-			break;
-			
-		case DIESEL:
-			this.vehicleTax = this.maxVelocity + this.seatsCount +(0.11 * this.purchaseCost);
-			break;
-			
-		case CNGorLPG:
-			this.vehicleTax = this.maxVelocity + this.seatsCount +(0.12 * this.purchaseCost);
-			break;	
-		}
-		
-	}
 	
 	
 	
