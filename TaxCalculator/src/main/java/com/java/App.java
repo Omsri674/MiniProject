@@ -2,11 +2,13 @@ package com.java;
 
 import java.util.Scanner;
 
+
 import com.java.calculator.VehicleCalculator;
+import com.java.exception.YesNoException;
 import com.java.menu.PropertMenu;
+import com.java.menu.TotalMenu;
 import com.java.menu.VehicleMenu;
 import com.java.pojo.PropertyTax;
-import com.java.pojo.TotalTax;
 import com.java.pojo.VehicleTax;
 
 /**
@@ -15,15 +17,15 @@ import com.java.pojo.VehicleTax;
  */
 public class App 
 {
-    public static void main( String[] args )
+    public static void main( String[] args ) throws YesNoException
     {
     	Scanner sc = new Scanner(System.in);
     	
     	PropertMenu propertMenu = new PropertMenu();
     	PropertyTax propertyTax = new PropertyTax();
     	VehicleTax vehicleTax = new VehicleTax();
+    	TotalMenu totalMenu = new TotalMenu();
     	VehicleMenu vehicleMenu = new VehicleMenu(); 
-    	TotalTax totalTax = new TotalTax();
     	
 		System.out.println("=".repeat(30));
 		System.out.println("TAXATION BOT");
@@ -65,13 +67,14 @@ public class App
 					vehicleMenu.menu();
 					break;
 				case 3:
-					//totalTax.calculate();
+					totalMenu.total();
 					break;
 				case 4:
 					System.out.println("Thank you for using");
-					return;
+					return ;
+//					System.exit(0);
 				default:
-					System.out.println("Wrong choice");
+					System.out.println("Wrong choice..:(\nMake your choice from 1 to 4...");
 				}
 			}
 		}      

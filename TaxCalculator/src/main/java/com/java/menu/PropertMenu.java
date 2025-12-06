@@ -7,13 +7,15 @@ import java.util.Scanner;
 import com.java.calculator.Calculator;
 import com.java.calculator.PropertyCalculator;
 import com.java.enumeration.YesNo;
+import com.java.exception.PropertException;
+import com.java.exception.YesNoException;
 import com.java.pojo.PropertyTax;
 
 public class PropertMenu {
 	static List<PropertyTax> propertyList = new ArrayList();
 	Calculator<PropertyTax> proCal = new PropertyCalculator();
 
-	 public void menu() {
+	 public void menu() throws YesNoException {
 		Scanner sc = new Scanner(System.in);
 		
 		while(true) {
@@ -23,19 +25,36 @@ public class PropertMenu {
 		{
 			case 1:
 			{
-				System.out.println("Enter value for property tax calculation");
+				System.out.println("Enter value for property tax calculation\n");
 			       PropertyTax pro= new PropertyTax();
+			       try {
 			       System.out.println("Enter base value of property: ");
 			       double base = sc.nextDouble();
+			       if(base < 0) {
+			    	   throw new PropertException("Enter a valid Base Value..");
+			       }
 			       pro.setBasePrice(base);
 			       System.out.println("Enter built up area of property: ");
 			       int builtup = sc.nextInt();
+			       if(builtup < 0) {
+			    	   throw new PropertException("Enter a valid Built up Value..");
+			       }
 			       pro.setBuildUpArea(builtup);
 			       System.out.println("Enter the age of property: ");
 			       int age = sc.nextInt();
+			       if(age < 0) {
+			    	   throw new PropertException("Enter a valid Age..");
+			       }
 			       pro.setAge(age);
+			       
+			       }catch (PropertException e) {
+			    	   
+			    	   e.printStackTrace();
+			    	   return;
+			    	   
+				}
 			       System.out.println("Is the property in the city:");
-			       YesNo incity =YesNo.valueOf(sc.next().toUpperCase());
+			       YesNo incity = YesNo.valueOf(YesNo.validate(sc.next()));
 			       pro.setInCity(incity);
 			       propertyList.add(pro);
 			       
@@ -76,6 +95,12 @@ public class PropertMenu {
 
 				break;
 			}
+			case 4:
+				return ;
+				
+			default:
+				System.out.println("Wrong choice..:(\n Make your choice from 1 to 4...");
+				
 		}
 		
 		}

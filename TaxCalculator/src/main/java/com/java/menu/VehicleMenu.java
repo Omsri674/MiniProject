@@ -7,6 +7,8 @@ import java.util.Scanner;
 import com.java.calculator.VehicleCalculator;
 import com.java.enumeration.*;
 import com.java.enumeration.YesNo;
+import com.java.exception.VehicleException;
+import com.java.exception.VehicleTypeException;
 import com.java.pojo.PropertyTax;
 import com.java.pojo.VehicleTax;
 
@@ -26,10 +28,14 @@ public class VehicleMenu {
 		{
 			case 1:
 			{
-				System.out.println("Enter value for vehicle tax calculation");
+				System.out.println("Enter value for vehicle tax calculation\n");
 					VehicleTax veh= new VehicleTax();
 			       System.out.println("Enter the Registration Number: ");
+			       try {
 			       int regNo= sc.nextInt();
+			       if(regNo <=0) {
+			    	   throw new VehicleException("Enter a valid Registration Number.");
+			       }
 			       veh.setRegistrationNo(regNo);;
 			       
 			       System.out.println("Enter Brand of your Vehicle: ");
@@ -38,10 +44,16 @@ public class VehicleMenu {
 			       
 			       System.out.println("Enter Maximum Velocity of Vehicle: ");
 			       int maxVelo = sc.nextInt();
+			       if(maxVelo <=0) {
+			    	   throw new VehicleException("Enter a valid Maximum Velocity Value.");
+			       }
 			       veh.setMaxVelocity(maxVelo);;
 			       
 			       System.out.println("Enter the Capacity: ");
 			       int cap = sc.nextInt();
+			       if(cap <=0) {
+			    	   throw new VehicleException("Enter a valid Seat Capacity Value.");
+			       }
 			       veh.setSeatsCount(cap);;
 			       
 			       System.out.println("Enter the Vehicle Type: ");
@@ -50,8 +62,16 @@ public class VehicleMenu {
 			       
 			       System.out.println("Enter the Purchase Cost: ");
 			       double cost = sc.nextDouble(); 
+			       if(cost <=0) {
+			    	   throw new VehicleException("Enter a valid Purchase Value.");
+			       }
 			       veh.setPurchaseCost(cost);
-			       
+			       }catch (Exception e) {
+			    	   
+			    	   e.printStackTrace();
+			    	   return;
+			    	   
+				}
 			       vehicleCalculator.calculate(veh);
 			       vehicleList.add(veh);
 			       
@@ -60,12 +80,13 @@ public class VehicleMenu {
 			}
 			case 2:
 			{
-				System.out.println("Enter the ID of the property to calculate Tax: ");
-				int id = sc.nextInt();
-//				VehicleTax vehicleTax  = 
-//						vehicleList.stream().filter(pro -> pro.getId() == id).findFirst().orElse(null);
-//					System.out.println("Property Tax for "+ id +" is "+vehicleTax.);
-					break;
+				System.out.println("Enter the Registration No. of the vehicle to calculate Tax: ");
+				int regNo = sc.nextInt();
+				VehicleTax vehicleTax  = 
+						vehicleList.stream().filter(veh -> veh.getRegistrationNo() == regNo).findFirst().orElse(null);
+				vehicleTax.setVehicleTax(vehicleCalculator.calculate(vehicleTax)); 
+				System.out.println("Vehicle Tax for "+ regNo +" is "+vehicleTax.getVehicleTax());
+				break;
 			}
 			case 3:
 			{
@@ -98,6 +119,13 @@ public class VehicleMenu {
 
 				break;
 			}
+			case 4:
+				return ;
+				
+			default:
+				System.out.println("Wrong choice..:(\n Make your choice from 1 to 4...");
+				
+
 		}
 		
 		}
