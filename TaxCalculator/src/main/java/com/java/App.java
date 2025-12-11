@@ -23,7 +23,7 @@ public class App
     	PropertyTax propertyTax = new PropertyTax();
     	VehicleTax vehicleTax = new VehicleTax();
     	VehicleMenu vehicleMenu = new VehicleMenu(); 
-    	TotalTax totalTax = new TotalTax();
+    	//TotalTax totalTax = new TotalTax();
     	
 		System.out.println("=".repeat(30));
 		System.out.println("TAXATION BOT");
