@@ -6,6 +6,7 @@
 <title>User Portal</title>
 
 <link rel="stylesheet" href="<%=request.getContextPath()%>/assets/styles.css?v=10" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
 <style>
     /* Page-specific styling */
@@ -42,6 +43,13 @@
         font-size: 0.95rem;
     }
 
+    .logo-icon {
+        font-size: 65px;
+        display: block;
+        margin: 0 auto 6px auto;
+        color: var(--primary);
+    }
+
     .action-row {
         display: flex;
         gap: 10px;
@@ -62,9 +70,10 @@
 
 <jsp:include page="UserHeader.jsp" />
 
-
-
 <div class="login-box">
+
+    
+    <span class="material-icons logo-icon">person</span>
 
     <h2 class="login-title">User Access</h2>
     <div class="login-subtitle">

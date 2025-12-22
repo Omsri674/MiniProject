@@ -40,7 +40,7 @@ private static final long serialVersionUID = 2621352181729361033L;
 
                 if (rs.next()) {
                     // already exists → redirect to login page
-                    response.sendRedirect("User.jsp?msg=User already exists, please login.");
+                    response.sendRedirect("User/UserLogin.jsp?msg=User already exists, please login.");
                 } else {
                     // register user
                     PreparedStatement insertStmt = conn.prepareStatement("INSERT INTO user(username,password) VALUES(?,?)");
@@ -48,7 +48,7 @@ private static final long serialVersionUID = 2621352181729361033L;
                     insertStmt.setString(2, password);
                     insertStmt.executeUpdate();
 
-                    response.sendRedirect(request.getContextPath() + "/User/User.jsp?msg=Registered successfully! Please login now.");
+                    response.sendRedirect(request.getContextPath() + "/User/UserLogin.jsp?msg=Registered successfully! Please login now.");
                 }
 
             } else if (action.equals("Login")) {
@@ -63,7 +63,7 @@ private static final long serialVersionUID = 2621352181729361033L;
                     session.setAttribute("username", username);
                     response.sendRedirect(request.getContextPath() +"/User/UserDashboard.jsp");
                 } else {
-                    response.sendRedirect(request.getContextPath() +"/User/User.jsp?msg=Invalid username or password");
+                    response.sendRedirect(request.getContextPath() +"/User/UserLogin.jsp?msg=Invalid username or password");
                 }
             }
 
