@@ -1,0 +1,75 @@
+use projects;
+create database projects;
+
+create table admin(
+id int primary key auto_increment,
+username varchar(20),
+password varchar(20)
+);
+
+insert into admin(username,password) value("admin","admin");
+select * from admin;
+
+create table question(
+questid int primary key auto_increment,
+cate varchar(100),
+quest varchar(100),
+optionA varchar(100),
+optionB varchar(100),
+optionC varchar(100),
+optionD varchar(100),
+answer varchar(100)
+);
+
+SET SQL_SAFE_UPDATES = 0;
+
+
+delete from quiz where category= "Java";
+delete from question ;
+drop table question;
+drop table quiz_question;
+create table quiz(
+id int primary key auto_increment,
+name varchar(20), 
+category varchar(20)
+);
+
+create table quiz_question(
+qqid int primary key auto_increment,
+quiz_id int ,
+question_id int,
+
+foreign key(quiz_id) references quiz(id) on delete cascade on update cascade,
+foreign key(question_id) references question(questid) on delete cascade on update cascade
+);
+
+create table user(
+userid int primary key auto_increment,
+username varchar(10),
+password varchar(15)
+);
+
+CREATE TABLE result (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    quiz_id INT NOT NULL,
+    score INT NOT NULL,
+
+    CONSTRAINT fk_result_user 
+        FOREIGN KEY (user_id) 
+        REFERENCES user(userid)
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_result_quiz
+        FOREIGN KEY (quiz_id) 
+        REFERENCES quiz(id)
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE
+);
+
+
+select * from user;
+
+
+SELECT q.questid, q.cate, q.quest, q.optionA, q.optionB, q.optionC, q.optionD, q.answer FROM question q INNER JOIN quiz_question qq ON q.questid = qq.question_id;
